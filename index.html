@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Max Mogul</title>
+<meta name="description" content="Max Mogul. Business development, technical sales and sports technology.">
+<meta name="theme-color" content="#1f9d57">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231f9d57'/><path d='M7 24V8h5l4 8 4-8h5v16h-5v-8l-4 7-4-7v8z' fill='white'/></svg>">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="words" aria-hidden="true"></div>
+  <img id="photo" alt="" hidden>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <header id="top">
+    <button id="brand" type="button"></button>
+    <nav aria-label="Main">
+      <button type="button" id="openResume">Résumé</button>
+      <a id="mail" class="solid">Email me</a>
+    </nav>
+  </header>
+
+  <main id="caption" aria-live="polite"></main>
+  <p id="hint"></p>
+
+  <nav id="rail" aria-label="Experiences"></nav>
+</div>
+
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" inert>
+  <button type="button" class="close" id="closePanel">Close</button>
+  <div id="panelBody" tabindex="-1"></div>
+</aside>
+
+<dialog id="resume" aria-labelledby="resumeName">
+  <div class="resumeBar">
+    <button type="button" id="printResume">Print or save as PDF</button>
+    <button type="button" id="closeResume">Close</button>
+  </div>
+  <article id="resumeBody"></article>
+</dialog>
+
+<noscript>This site needs JavaScript. You can reach me at maxmogul2021@gmail.com.</noscript>
+<script src="content.js"></script>
+<script src="vendor/three.js"></script>
+<script src="objects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
