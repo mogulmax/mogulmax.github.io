@@ -18,18 +18,18 @@ window.SITE = {
 
   /* Each scene:
      word     the giant word          color / deep   background colors
-     ink      text color on the scene object         which 3D object to show
-     jobs     what opens on click. "logo" takes an image path; until you add
+     ink      text color on the scene
+     jobs     the story you scroll to. The first job's logo is the big one in the
+              scene. "logo" takes an image path; until you add
               one, the "mono" letters show instead. "story" is optional: add
               paragraphs, e.g. story: ["First...", "Then..."]               */
   scenes: [
     {
-      id: "home", word: "MOGUL", color: "#1f9d57", deep: "#0a5a33", ink: "#ffffff", object: "home", label: "Home",
+      id: "home", word: "MOGUL", color: "#1f9d57", deep: "#0a5a33", ink: "#ffffff", label: "Home",
     },
     {
-      id: "topline", word: "PITCH", color: "#2f63f5", deep: "#1331a8", ink: "#ffffff", object: "headset", label: "Topline Pro",
+      id: "topline", word: "PITCH", color: "#2f63f5", deep: "#1331a8", ink: "#ffffff", label: "Topline Pro",
       title: "Topline Pro", role: "Business Development Representative", dates: "October 2026 – Present",
-      tap: "Tap the headset to dial",
       jobs: [{
         org: "Topline Pro", mono: "TP", logo: "assets/logos/topline.png", place: "New York, NY",
         role: "Business Development Representative", dates: "October 2026 – Present",
@@ -42,9 +42,8 @@ window.SITE = {
       }],
     },
     {
-      id: "salgueiros", word: "PORTO", color: "#e02b36", deep: "#8c0d1c", ink: "#ffffff", object: "ball", label: "SC Salgueiros",
+      id: "salgueiros", word: "PORTO", color: "#e02b36", deep: "#8c0d1c", ink: "#ffffff", label: "SC Salgueiros",
       title: "SC Salgueiros", role: "Semi-Professional Soccer Player", dates: "July 2025 – May 2026",
-      tap: "Tap the ball to keep it up",
       jobs: [{
         org: "SC Salgueiros", mono: "SCS", logo: "assets/logos/salgueiros.png", place: "Porto, Portugal",
         role: "Semi-Professional Soccer Player", dates: "July 2025 – May 2026",
@@ -56,9 +55,8 @@ window.SITE = {
       }],
     },
     {
-      id: "dusc", word: "REELS", color: "#ef4f9b", deep: "#a3195f", ink: "#ffffff", object: "phone", label: "Downtown United",
+      id: "dusc", word: "REELS", color: "#ef4f9b", deep: "#a3195f", ink: "#ffffff", label: "Downtown United",
       title: "Downtown United Soccer Club", role: "Social Media Intern", dates: "May – August 2023",
-      tap: "Tap the phone to like",
       jobs: [{
         org: "Downtown United Soccer Club", mono: "DU", logo: "assets/logos/dusc.svg", place: "New York, NY",
         role: "Social Media Intern", dates: "May 2023 – August 2023",
@@ -72,9 +70,8 @@ window.SITE = {
       }],
     },
     {
-      id: "coaching", word: "COACH", color: "#ffc62b", deep: "#f39a10", ink: "#2b1a00", object: "whistle", label: "Coaching",
+      id: "coaching", word: "COACH", color: "#ffc62b", deep: "#f39a10", ink: "#2b1a00", label: "Coaching",
       title: "Coaching", role: "Carlos Oliveira Soccer Academy and Train with Mogul", dates: "2020 – 2023",
-      tap: "Tap the whistle to blow it",
       jobs: [
         {
           org: "Carlos Oliveira Soccer Academy", mono: "CO", logo: "assets/logos/cosa.png", place: "New York, NY",
@@ -98,9 +95,8 @@ window.SITE = {
       ],
     },
     {
-      id: "stlawrence", word: "GRAD", color: "#7b46e8", deep: "#3f1b9c", ink: "#ffffff", object: "cap", label: "St. Lawrence",
+      id: "stlawrence", word: "GRAD", color: "#7b46e8", deep: "#3f1b9c", ink: "#ffffff", label: "St. Lawrence",
       title: "St. Lawrence University", role: "B.A. in Computer Science, minor in Sports Science", dates: "2021 – 2025",
-      tap: "Tap the cap to toss it",
       jobs: [{
         org: "St. Lawrence University", mono: "SLU", logo: "assets/logos/stlawrence.png", place: "Canton, NY",
         role: "B.A., Computer Science", dates: "2021 – 2025",
@@ -109,9 +105,8 @@ window.SITE = {
       }],
     },
     {
-      id: "projects", word: "BUILD", color: "#0f8f97", deep: "#07474f", ink: "#ffffff", object: "laptop", label: "Projects",
+      id: "projects", word: "BUILD", color: "#0f8f97", deep: "#07474f", ink: "#ffffff", label: "Projects",
       title: "Projects", role: "Things I've built, and what I build with", dates: "",
-      tap: "Tap the laptop to run the script",
       jobs: [
         {
           org: "Automated News and Weather Alerts", mono: "{ }", logo: "", place: "", role: "Python, APIs, automation", dates: "",

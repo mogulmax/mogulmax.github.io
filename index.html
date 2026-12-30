@@ -15,7 +15,7 @@
   <div id="backdrop" aria-hidden="true"></div>
   <div id="words" aria-hidden="true"></div>
   <img id="photo" alt="" hidden>
-  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="tiles"></div>
 
   <header id="top">
     <button id="brand" type="button"></button>
@@ -25,16 +25,12 @@
     </nav>
   </header>
 
-  <main id="caption" aria-live="polite"></main>
-  <p id="hint"></p>
+  <div id="caption"></div>
 
   <nav id="rail" aria-label="Experiences"></nav>
 </div>
 
-<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" inert>
-  <button type="button" class="close" id="closePanel">Close</button>
-  <div id="panelBody" tabindex="-1"></div>
-</aside>
+<main id="track"></main>
 
 <dialog id="resume" aria-labelledby="resumeName">
   <div class="resumeBar">
@@ -46,8 +42,6 @@
 
 <noscript>This site needs JavaScript. You can reach me at maxmogul2021@gmail.com.</noscript>
 <script src="content.js"></script>
-<script src="vendor/three.js"></script>
-<script src="objects.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
