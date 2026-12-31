@@ -28,7 +28,7 @@ window.SITE = {
       id: "home", word: "MOGUL", color: "#1f9d57", deep: "#0a5a33", ink: "#ffffff", label: "Home",
     },
     {
-      id: "topline", word: "PITCH", color: "#2f63f5", deep: "#1331a8", ink: "#ffffff", label: "Topline Pro",
+      id: "topline", word: "SALES", color: "#2f63f5", deep: "#1331a8", ink: "#ffffff", label: "Topline Pro",
       title: "Topline Pro", role: "Business Development Representative", dates: "October 2026 – Present",
       jobs: [{
         org: "Topline Pro", mono: "TP", logo: "assets/logos/topline.png", place: "New York, NY",
@@ -55,7 +55,7 @@ window.SITE = {
       }],
     },
     {
-      id: "dusc", word: "REELS", color: "#ef4f9b", deep: "#a3195f", ink: "#ffffff", label: "Downtown United",
+      id: "dusc", word: "MEDIA", color: "#ef4f9b", deep: "#a3195f", ink: "#ffffff", label: "Downtown United",
       title: "Downtown United Soccer Club", role: "Social Media Intern", dates: "May – August 2023",
       jobs: [{
         org: "Downtown United Soccer Club", mono: "DU", logo: "assets/logos/dusc.svg", place: "New York, NY",
