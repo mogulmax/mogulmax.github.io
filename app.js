@@ -4,6 +4,18 @@
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let cur = 0, open = false;
 
+  /* ---------- visitor counts (GoatCounter; does nothing if it is blocked) ---------- */
+  const seen = new Set();
+  const count = (path, title) => { if (seen.has(path) || !window.goatcounter || !window.goatcounter.count) return; seen.add(path); window.goatcounter.count({ path, title, event: true }); };
+  addEventListener("click", e => {
+    const a = e.target.closest("a,button"); if (!a) return;
+    if (a.id === "openResume") count("resume", "Opened the résumé");
+    else if (a.id === "printResume") count("resume-print", "Printed or saved the résumé");
+    else if (a.protocol === "mailto:") count("email", "Clicked email");
+    else if (a.href && a.href === S.linkedin) count("linkedin", "Clicked LinkedIn");
+  }, true);
+  let reading; const readStory = () => { clearTimeout(reading); const s = scenes[cur]; if (open) reading = setTimeout(() => count("story-" + s.id, "Read story: " + s.label), 2000); };
+
   /* ---------- page furniture ---------- */
   const badge = (j, sc) => `<span class="badge ${j.mono.length > 2 ? "l3" : ""}" style="--b:${sc.ink === "#ffffff" ? sc.color : sc.deep};--bi:${sc.ink}">${j.logo ? `<img src="${esc(j.logo)}" alt="">` : esc(j.mono)}</span>`;
   const links = [["LinkedIn", S.linkedin], ["GitHub", S.github]].filter(l => l[1]);
@@ -72,6 +84,7 @@
   function sync() { // the scroll position decides which scene shows, and whether its story is open
     let i = 0; heroes.forEach((h, n) => { if (h.getBoundingClientRect().top < innerHeight * .5) i = n; });
     const st = stories[i], o = !!st && st.getBoundingClientRect().top < innerHeight * .7;
+    if (i !== cur || o !== open) setTimeout(readStory);
     if (i !== cur) { cur = i; open = o; document.body.classList.toggle("open", o); render(); history.replaceState(null, "", cur ? "#" + scenes[cur].id : location.pathname + location.search); }
     else if (o !== open) { open = o; document.body.classList.toggle("open", o); layout(); }
   }
