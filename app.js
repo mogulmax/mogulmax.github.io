@@ -12,7 +12,7 @@
   links.forEach(([t, u]) => $("#mail").insertAdjacentHTML("beforebegin", `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`));
   $("#rail").innerHTML = scenes.map((s, i) => `<button type="button" data-i="${i}" data-label="${esc(s.label)}" aria-label="${esc(s.label)}">${badge(s.jobs ? s.jobs[0] : { mono: "MM" }, s)}</button>`).join("");
   $("#rail").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
-  if (S.photo) { const p = $("#photo"); p.onload = () => { p.hidden = false; }; p.src = S.photo; p.alt = S.name; }
+  if (S.photo) { const p = $("#photo"); p.onload = () => { p.hidden = false; }; document.body.classList.add("has-photo"); p.src = S.photo; p.alt = S.name; }
 
   /* ---------- plain resume ---------- */
   const entry = j => `<div class="entry"><h3>${esc(j.org)}${j.place ? ", " + esc(j.place) : ""}</h3><p class="meta">${esc([j.role, j.dates].filter(Boolean).join(", "))}</p><ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
@@ -60,7 +60,7 @@
   }
   /* ---------- one continuous scroll: a full-screen scene, then its story, then the next scene ---------- */
   const track = $("#track");
-  track.innerHTML = scenes.map(s => `<section class="hero" aria-label="${esc(s.label)}"></section>` + (s.jobs ? `<section class="story-wrap" style="--panelink:${s.ink === "#ffffff" ? s.deep : "#8a4b00"}"><div class="card">${s.jobs.map((j, n) => `<article class="job">${n ? badge(j, s) : ""}<h2>${esc(j.org)}</h2><p class="role">${esc(j.role)}</p>${j.dates || j.place ? `<p class="when">${esc([j.dates, j.place].filter(Boolean).join(", "))}</p>` : ""}
+  track.innerHTML = scenes.map(s => `<section class="hero" aria-label="${esc(s.label)}"></section>` + (s.jobs ? `<section class="story-wrap" style="--panelink:${s.ink === "#ffffff" ? s.deep : "#8a4b00"}"><div class="card">${s.jobs.map((j, n) => `<article class="job">${j.photos ? `<div class="photos">${j.photos.map(([f, d]) => `<img src="${esc(f)}" alt="${esc(d)}">`).join("")}</div>` : ""}${n ? badge(j, s) : ""}<h2>${esc(j.org)}</h2><p class="role">${esc(j.role)}</p>${j.dates || j.place ? `<p class="when">${esc([j.dates, j.place].filter(Boolean).join(", "))}</p>` : ""}
       ${j.stats ? `<div class="stats">${j.stats.map(([n, t]) => `<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>` : ""}
       ${j.story && j.story.length ? `<div class="story">${j.story.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
       <ul class="points">${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${j.tools ? `<ul class="chips">${j.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</article>`).join("")}
@@ -86,12 +86,15 @@
   // opening scene: [across, down, tilt], as shares of the screen
   const wide = [[.17, .19, -8], [.335, .68, 6], [.69, .17, 7], [.655, .7, -6], [.86, .68, 8], [.905, .22, -6]];
   const tall = [[.2, .175, -7], [.51, .225, 5], [.81, .17, 8], [.2, .55, 6], [.5, .595, -5], [.8, .55, 7]];
+  // the same, leaving room for the photo in the middle
+  const wideP = [[.17, .19, -8], [.265, .64, 6], [.69, .17, 7], [.755, .62, -6], [.895, .74, 8], [.905, .22, -6]];
+  const tallP = [[.19, .15, -7], [.5, .145, 5], [.81, .15, 7], [.2, .262, 6], [.5, .257, -5], [.8, .262, -6]];
   function layout() {
     const p = portrait(), W = innerWidth, H = innerHeight, size = p ? Math.min(W * .6, H * .32) : Math.min(H * .46, W * .32);
     $("#tiles").style.setProperty("--size", size + "px");
     tiles.forEach((t, n) => {
       const i = scenes.indexOf(shown[n]), home = cur === 0, on = i === cur;
-      let [x, y, a] = (p ? tall : wide)[n % 6], k = p ? .5 : .43;
+      let [x, y, a] = (S.photo ? (p ? tallP : wideP) : (p ? tall : wide))[n % 6], k = p ? (S.photo ? Math.min(.34, H * .092 / size) : .5) : .43;
       if (!home) { a = 0; [x, y, k] = on ? (open ? (p ? [.5, .255, .72] : [.25, .56, .82]) : (p ? [.5, .435, 1] : [.5, .56, .86])) : [.5, i < cur ? .2 : .6, .6]; }
       t.style.transform = `translate(${x * W - size / 2}px, ${y * H - size / 2}px) rotate(${a}deg) scale(${k})`;
       t.classList.toggle("off", !home && !on); t.tabIndex = home ? 0 : -1;

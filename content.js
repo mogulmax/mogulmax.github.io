@@ -13,8 +13,8 @@ window.SITE = {
   github: "",
 
   // A cut-out photo (PNG, transparent background) for the opening scene.
-  // Put the file in the assets folder, then write e.g. "assets/max.png".
-  photo: "",
+  // Put the file in assets/photos and write its path here.
+  photo: "assets/photos/max.webp",
 
   /* Each scene:
      word     the giant word          color / deep   background colors
@@ -22,7 +22,8 @@ window.SITE = {
      jobs     the story you scroll to. The first job's logo is the big one in the
               scene. "logo" takes an image path; until you add
               one, the "mono" letters show instead. "story" is optional: add
-              paragraphs, e.g. story: ["First...", "Then..."]               */
+              paragraphs, e.g. story: ["First...", "Then..."]. "photos" is optional too:
+              pairs of [file, description], shown at the top of the story.    */
   scenes: [
     {
       id: "home", word: "MOGUL", color: "#1f9d57", deep: "#0a5a33", ink: "#ffffff", label: "Home",
@@ -45,7 +46,11 @@ window.SITE = {
       id: "salgueiros", word: "PORTO", color: "#e02b36", deep: "#8c0d1c", ink: "#ffffff", label: "SC Salgueiros",
       title: "SC Salgueiros", role: "Semi-Professional Soccer Player", dates: "July 2025 – May 2026",
       jobs: [{
-        org: "SC Salgueiros", mono: "SCS", logo: "assets/logos/salgueiros.png", place: "Porto, Portugal",
+        org: "SC Salgueiros", mono: "SCS", logo: "assets/logos/salgueiros-crest.png", place: "Porto, Portugal",
+        photos: [
+          ["assets/photos/porto-match.jpg", "Max in the red SC Salgueiros kit during a match"],
+          ["assets/photos/porto-76.jpg", "Max from behind on the pitch, wearing number 76 with Mogul on the shirt"],
+        ],
         role: "Semi-Professional Soccer Player", dates: "July 2025 – May 2026",
         points: [
           "Competed in a professional training and match environment requiring discipline, performance analysis, and collaboration.",
@@ -98,7 +103,7 @@ window.SITE = {
       id: "stlawrence", word: "GRAD", color: "#7b46e8", deep: "#3f1b9c", ink: "#ffffff", label: "St. Lawrence",
       title: "St. Lawrence University", role: "B.A. in Computer Science, minor in Sports Science", dates: "2021 – 2025",
       jobs: [{
-        org: "St. Lawrence University", mono: "SLU", logo: "assets/logos/stlawrence.png", place: "Canton, NY",
+        org: "St. Lawrence University", mono: "SLU", logo: "assets/logos/saints.png", place: "Canton, NY",
         role: "B.A., Computer Science", dates: "2021 – 2025",
         points: ["Major in Computer Science.", "Minor in Sports Science."],
         story: [],
